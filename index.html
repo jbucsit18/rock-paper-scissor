@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+</head>
+
+<body>
+    <script>
+        let humanScore = 0;
+        let computerScore = 0;
+
+        function getComputerChoice() {
+            const random = Math.floor(Math.random() * 3);
+            return ["rock", "paper", "scissor"][random];
+        }
+
+        function getHumanChoice() {
+            const answer = prompt("Write Rock/Paper/Scissor: ");
+            return answer ? answer.toLowerCase() : null;
+        }
+
+        function playRound(humanChoice, computerChoice) {
+            if (!humanChoice) {
+                console.log("Game cancelled.");
+                return;
+            }
+
+            if (humanChoice === computerChoice) {
+                console.log(`Tie! ${humanChoice} vs ${computerChoice}`);
+            } else {
+                const winsAgainst = {
+                    rock: "scissor",
+                    paper: "rock",
+                    scissor: "paper",
+                };
+
+                if (winsAgainst[humanChoice] === computerChoice) {
+                    humanScore++;
+                    console.log(`You win! ${humanChoice} beats ${computerChoice}`);
+                } else {
+                    computerScore++;
+                    console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
+                }
+            }
+            console.log(`Score -> Human: ${humanScore}, Computer: ${computerScore}`);
+        }
+
+        while (humanScore < 5 && computerScore < 5) {
+            const humanSelection = getHumanChoice();
+            const computerSelection = getComputerChoice();
+            playRound(humanSelection, computerSelection);
+        }
+    </script>
+</body>
+
+</html>
